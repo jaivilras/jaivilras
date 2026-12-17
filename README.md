@@ -24,14 +24,30 @@ pipelines end to end.
   pipeline over high-throughput RF data on FPGA + SDR, to detect non-cooperative
   drones as the detection layer of a counter-UAS system.
 
-## 📂 Projects on GitHub
+## 🛡️ Featured: security for AI systems
+
+**[mcp-security-gateway](https://github.com/jaivilras/mcp-security-gateway)** —
+a deterministic reference monitor between an LLM agent and its MCP servers. Its
+guarantees hold even when the model is fully controlled by the attacker:
+information-flow taint, a pinned tool catalog, human approval bound to the exact
+call, and a hash-chained audit log.
+Worst-case adversary: **0/18 attacks succeed** through the gateway vs 18/18 without it
+and 17/18 with an injection detector — at +1 ms of decision logic per call.
+
+**[model-artifact-analyzer](https://github.com/jaivilras/model-artifact-analyzer)** —
+decides whether loading a pickle, PyTorch, joblib or NumPy model would execute code,
+**without loading it**, by running the pickle VM symbolically against an allowlist.
+On a 192-file corpus: **75/75 malicious files flagged**, benchmarked against
+picklescan (85%), fickling and modelscan (57%).
+
+## 📂 Other projects
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [low-latency-tcp-echo-server-c](https://github.com/jaivilras/low-latency-tcp-echo-server-c) | Event-driven (`epoll`) TCP echo server serving many clients from one thread, with `TCP_NODELAY` and a latency benchmark | C · Linux |
-| [linux-input-event-reader](https://github.com/jaivilras/linux-input-event-reader) | Educational reader for the Linux input subsystem (`/dev/input`), with device discovery | C · Linux |
-| [TETRA Coverage Analysis — Seville Metro L3](https://github.com/jaivilras/TETRA_Coverage_Analysis_Seville_Metro_Line3) | RF coverage & interference analysis of a TETRA network, using HTZ Communications | RF · Telecom |
-| [hop-on-app](https://github.com/jaivilras/hop-on-app) | Community rideshare app — [live demo](https://jaivilras.github.io/hop-on-app/) | React · TypeScript · Tailwind |
+| [low-latency-tcp-echo-server-c](https://github.com/jaivilras/low-latency-tcp-echo-server-c) | Event-driven (`epoll`) TCP echo server with a latency benchmark | C · Linux |
+| [linux-input-event-reader](https://github.com/jaivilras/linux-input-event-reader) | Educational reader for the Linux input subsystem (`/dev/input`) | C · Linux |
+| [TETRA Coverage Analysis — Seville Metro L3](https://github.com/jaivilras/TETRA_Coverage_Analysis_Seville_Metro_Line3) | RF coverage & interference analysis of a TETRA network | RF · Telecom |
+| [hop-on-app](https://github.com/jaivilras/hop-on-app) | Community rideshare app — [live demo](https://jaivilras.github.io/hop-on-app/) | React · TypeScript |
 
 ## 🛠️ Tech I work with
 
