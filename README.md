@@ -53,6 +53,22 @@ allowlist.
 - Tested on Linux (Python 3.10 to 3.13) and Windows, including a test that proves the
   analyzer never imports, executes or loads what it scans.
 
+### [sigma-rule-robustness](https://github.com/jaivilras/sigma-rule-robustness)
+
+Measures how many public Sigma detection rules stop firing when an attacker rewrites a
+Windows command line without changing what the program receives, and proves each rewrite
+equivalent with the real Windows parsers.
+
+- On the 1,414 Windows process-creation rules of SigmaHQ, 62 of the 76 rules with real
+  samples and an applicable rewrite (81.6%) go silent; empty quote insertion alone evades
+  61 of 72.
+- Every counted evasion is parser-verified: 10,387 of 10,387 argument variants confirmed
+  by `CommandLineToArgvW` and the UCRT, and the evaluator cross-checked against pySigma's
+  SQLite backend over 228,397 verdicts.
+- A measured mitigation: normalising the command line before matching removes all four
+  verified classes at the cost of 1 of 140 sample detections. Reproducible byte for byte
+  on Linux and Windows in CI.
+
 ## Experience
 
 | Role | Company | Dates |
@@ -76,6 +92,7 @@ allowlist.
 | Area | |
 | --- | --- |
 | Application security | OWASP Top 10, authentication and authorization, least privilege, vulnerability analysis, penetration testing, secure SDLC |
+| Detection engineering | Sigma rules, pySigma, Windows process telemetry (Sysmon), detection robustness testing |
 | AI agents | LLM agents for security, agent evaluation, sandboxing, guardrails, human-in-the-loop, local open-source models, MCP |
 | Crypto and identity | Keycloak, OpenBao, PKI, TLS, token signing, post-quantum cryptography (ML-KEM, ML-DSA) |
 | Platforms | AWS (Lambda, AppSync, RDS, IAM, CDK), Linux, Docker, Kubernetes, Argo CD |
